@@ -124,3 +124,22 @@ def test_bad_token_404(ctx):
     _, client, _ = ctx
     assert client.get("/v/forged").status_code == 404
     assert client.get("/checkin/forged").status_code == 404
+
+
+def test_demo_reset(tmp_path, monkeypatch):
+    monkeypatch.delenv("NYC_CENTERS_DATASET", raising=False)
+    app = create_app({"TESTING": True, "DATABASE": str(tmp_path / "d.db"), "DEMO_MODE": True,
+                      "TELEPHONY_CLIENT": telephony.MockTelephony(), "COORDINATOR_PIN": "9999"})
+    client = app.test_client()
+    login(client)
+    client.post("/coordinator/matches", data={"senior_id": 1, "volunteer_id": 1})
+    assert "No active matches yet" not in client.get("/coordinator").get_data(as_text=True)
+    client.post("/coordinator/reset-demo")
+    page = client.get("/coordinator").get_data(as_text=True)
+    assert "No active matches yet" in page and "Rosa" in page
+
+
+def test_reset_hidden_outside_demo(ctx):
+    _, client, _ = ctx
+    login(client)
+    assert client.post("/coordinator/reset-demo").status_code == 404

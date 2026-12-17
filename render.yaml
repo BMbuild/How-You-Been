@@ -1,0 +1,24 @@
+# One-click deploy: https://render.com/deploy?repo=https://github.com/BMbuild/How-You-Been
+services:
+  - type: web
+    name: how-you-been
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # One worker: the demo database is a single SQLite file.
+    startCommand: gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT wsgi:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COORDINATOR_PIN
+        sync: false          # Render asks for it during setup; pick one for the judges
+      - key: DEMO_MODE
+        value: "true"        # seeds fictional people and shows the Reset demo button
+      - key: TELEPHONY
+        value: mock          # nobody is actually phoned
+      - key: NYC_CENTERS_DATASET
+        sync: false          # optional: Socrata id of the older adult center dataset
+      - key: EVERYORG_SLUG
+        sync: false          # optional: the partner nonprofit on Every.org

@@ -47,6 +47,16 @@ Open http://localhost:5000. The coordinator PIN is `1234` unless you set `COORDI
 
 Tests: `pytest -q`
 
+## Put it online (Render, free)
+
+1. Open https://render.com/deploy?repo=https://github.com/BMbuild/How-You-Been and sign in with GitHub.
+2. Render reads `render.yaml`. Choose a **COORDINATOR_PIN** for the judges. You can leave the other fields empty.
+3. Click **Deploy**. After a few minutes the app is live at `https://how-you-been-xxxx.onrender.com`.
+
+The online version runs in demo mode. Calls and texts are simulated, the data is fictional and created automatically, and the coordinator dashboard has a **Reset demo** button to start over between judges.
+
+The free plan puts the app to sleep after 15 minutes without visits, and waking it takes about a minute. Open the link a few minutes before you present. Demo data is also wiped when the app restarts or redeploys, which is fine for a demo.
+
 ## Demo script (3 minutes)
 
 1. **Home:** "No app for seniors, just a phone."

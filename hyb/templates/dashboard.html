@@ -2,6 +2,12 @@
 {% block title %}Dashboard · How You Been{% endblock %}
 {% block content %}
 <h1>{{ partner.name }}: coordinator dashboard</h1>
+{% if demo_mode %}
+<form method="post" action="{{ url_for('reset_demo') }}" class="row" onsubmit="return confirm('Reset all demo data?');">
+  <span class="muted small">Demo site: everyone here is fictional.</span>
+  <button class="btn small ghost">Reset demo</button>
+</form>
+{% endif %}
 
 <section aria-labelledby="alerts-h">
   <h2 id="alerts-h">Needs your attention {% if alerts %}<span class="badge red">{{ alerts|length }}</span>{% endif %}</h2>

@@ -29,9 +29,13 @@ def create_app(test_config=None):
         COORDINATOR_PIN=os.environ.get("COORDINATOR_PIN", "1234"),
         PUBLIC_BASE_URL=os.environ.get("PUBLIC_BASE_URL", "").rstrip("/"),
         EVERYORG_DEFAULT_SLUG=os.environ.get("EVERYORG_SLUG", ""),
+        DEMO_MODE=os.environ.get("DEMO_MODE", "").lower() in ("1", "true", "yes"),
     )
     if test_config:
         app.config.update(test_config)
+    # Behind a hosting proxy (Render, Railway...), trust its https/host headers for links we generate.
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     app.teardown_appcontext(db.close_db)
     app.telephony = app.config.get("TELEPHONY_CLIENT") or telephony.from_env()
     signer = URLSafeSerializer(app.config["SECRET_KEY"], salt="hyb-links")
@@ -405,8 +409,25 @@ def create_app(test_config=None):
         reset()
         print("Database reset and re-seeded.")
 
+    @app.post("/coordinator/reset-demo")
+    @coordinator_required
+    def reset_demo():
+        if not app.config["DEMO_MODE"]:
+            abort(404)
+        from .seed import reset
+        reset()
+        flash("Demo data reset: fictional people only, no matches yet.")
+        return redirect(url_for("dashboard"))
+
+    @app.context_processor
+    def inject_demo():
+        return dict(demo_mode=app.config["DEMO_MODE"])
+
     with app.app_context():
-        if not partner():
+        if app.config["DEMO_MODE"]:
+            from .seed import seed
+            seed()  # no-op when data already exists
+        elif not partner():
             from .seed import seed_partner
             seed_partner()
 

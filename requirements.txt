@@ -1,0 +1,6 @@
+flask>=3.0
+requests>=2.31
+twilio>=9.0
+anthropic>=0.40
+pytest>=8.0
+gunicorn>=22.0

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card form narrow">
+  <h1>How did it go?</h1>
+  <fieldset class="ratings">
+    <legend class="sr-only">Rating</legend>
+    <label class="rating"><input type="radio" name="rating" value="good" checked><span>😊 Good</span></label>
+    <label class="rating"><input type="radio" name="rating" value="okay"><span>😐 Okay</span></label>
+    <label class="rating"><input type="radio" name="rating" value="concern"><span>🙋 I'd like the coordinator to follow up</span></label>
+    <label class="rating urgent"><input type="radio" name="rating" value="crisis"><span>⚠️ I'm worried someone may be in danger</span></label>
+  </fieldset>
+  <label>Anything to share? (optional, only the coordinator sees it)
+    <textarea name="comment" rows="3"></textarea></label>
+  <button class="btn">Send</button>
+</form>
+{% endblock %}

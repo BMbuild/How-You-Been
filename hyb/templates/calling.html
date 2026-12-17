@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card center">
+  <h1>📞 Ringing your phone…</h1>
+  <p class="lead">Pick up, and we'll connect you to {{ senior.first_name }}. Your number stays private.</p>
+  {% if mock_mode %}<p class="muted">(Demo mode: the call is simulated and counted as completed.)</p>{% endif %}
+  <h2>After your call</h2>
+  <a class="btn big" href="{{ links.volunteer }}">How did it go?</a>
+  {% if mock_mode %}
+    <p class="small muted">Demo: <a href="{{ links.senior }}">see the older adult's check-in</a> (in real use they press a key on their phone).</p>
+  {% endif %}
+  <p><a href="{{ url_for('volunteer_match', token=token) }}">Back to your call page</a></p>
+</section>
+{% endblock %}

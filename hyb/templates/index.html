@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>A friendly voice, every week.</h1>
+  <p class="lead">How You Been connects older New Yorkers who feel isolated with vetted volunteers who speak their language,
+    for regular phone calls. No app, no smartphone, no internet needed: just a phone.</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('volunteer_signup') }}">Become a volunteer</a>
+    <a class="btn ghost" href="{{ url_for('login') }}">I'm a coordinator</a>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong>{{ stats.seniors }}</strong><span>older adults enrolled</span></div>
+  <div><strong>{{ stats.volunteers }}</strong><span>vetted volunteers</span></div>
+  <div><strong>{{ stats.calls }}</strong><span>calls completed</span></div>
+</section>
+
+<section class="grid3">
+  <article class="card"><h3>1. A partner enrolls</h3><p>A coordinator at a community organization signs up older adults who'd like a call. They don't need to download anything.</p></article>
+  <article class="card"><h3>2. We suggest, people decide</h3><p>We suggest pairs by language, schedule, interests and borough. A coordinator approves every match.</p></article>
+  <article class="card"><h3>3. Calls stay private</h3><p>Calls go through a masked number, so nobody's real number is ever shared. After each call, a quick check-in lets either person raise a concern.</p></article>
+</section>
+
+{% if donate_url %}
+<section class="card donate">
+  <h2>Support {{ partner.name }}</h2>
+  <p>Your gift goes directly to the partner organization that vets volunteers and supports older adults.</p>
+  <a class="btn" href="{{ url_for('donate') }}">Donate via Every.org</a>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · How You Been{% endblock %}
+{% block content %}
+<h1>{{ partner.name }}: coordinator dashboard</h1>
+
+<section aria-labelledby="alerts-h">
+  <h2 id="alerts-h">Needs your attention {% if alerts %}<span class="badge red">{{ alerts|length }}</span>{% endif %}</h2>
+  {% for a in alerts %}
+    <div class="alert {{ a.kind }}">
+      <div>
+        <strong>{{ "Possible crisis" if a.kind == "crisis" else "Concern raised" }}</strong>
+        {% if a.senior_name %}· match with {{ a.senior_name }}{% endif %}
+        <p>{{ a.message }}</p>
+        {% if a.kind == "crisis" %}<p class="small">Call the person now. If there's immediate danger, call 911. They've been shown 988.</p>{% endif %}
+      </div>
+      <div class="row">
+        {% if a.match_id %}<a class="btn small ghost" href="{{ url_for('match_detail', mid=a.match_id) }}">Open match</a>{% endif %}
+        <form method="post" action="{{ url_for('resolve_alert', aid=a.id) }}"><button class="btn small">Mark handled</button></form>
+      </div>
+    </div>
+  {% else %}
+    <p class="muted">No open alerts.</p>
+  {% endfor %}
+</section>
+
+<section aria-labelledby="sugg-h">
+  <h2 id="sugg-h">Suggested matches <small class="muted">you approve every pair</small></h2>
+  {% for row in suggestions %}
+    <div class="card">
+      <h3>{{ row.senior.first_name }} <span class="muted">· {{ row.senior.borough }} · {{ row.senior.languages|join(", ") }}</span></h3>
+      {% for o in row.options %}
+        <div class="option">
+          <div>
+            <strong>{{ o.volunteer.first_name }}</strong> <span class="muted">({{ o.volunteer.borough }})</span>
+            <ul class="reasons">{% for r in o.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+          </div>
+          <form method="post" action="{{ url_for('approve_match') }}">
+            <input type="hidden" name="senior_id" value="{{ row.senior.id }}">
+            <input type="hidden" name="volunteer_id" value="{{ o.volunteer.id }}">
+            <button class="btn small">Approve match</button>
+          </form>
+        </div>
+      {% else %}
+        <p class="muted">No vetted volunteer shares a language and a free time slot yet.</p>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">Everyone enrolled has a match. <a href="{{ url_for('senior_new') }}">Enroll an older adult</a>.</p>
+  {% endfor %}
+</section>
+
+<section aria-labelledby="active-h">
+  <h2 id="active-h">Active matches</h2>
+  <table>
+    <thead><tr><th>Older adult</th><th>Volunteer</th><th>Calls</th><th></th></tr></thead>
+    <tbody>
+    {% for m in active %}
+      <tr><td>{{ m.senior_name }}</td><td>{{ m.volunteer_name }}</td><td>{{ m.n_calls }}</td>
+        <td><a href="{{ url_for('match_detail', mid=m.id) }}">Open</a></td></tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No active matches yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section id="volunteers" aria-labelledby="vol-h">
+  <h2 id="vol-h">Volunteers</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Borough</th><th>Languages</th><th>Phone</th><th>Screened by your org</th></tr></thead>
+    <tbody>
+    {% for v in volunteers %}
+      <tr><td>{{ v.first_name }}</td><td>{{ v.borough }}</td><td>{{ v.languages|join(", ") }}</td><td>{{ mask(v.phone) }}</td>
+        <td><form method="post" action="{{ url_for('vet_volunteer', vid=v.id) }}">
+          {% if v.vetted %}<span class="badge green">Vetted</span> <button class="link">Revoke</button>
+          {% else %}<input type="hidden" name="vetted" value="1"><span class="badge">Pending</span> <button class="btn small">Mark vetted</button>{% endif %}
+        </form></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="sen-h">
+  <h2 id="sen-h">Older adults</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Borough</th><th>Languages</th><th>Phone</th></tr></thead>
+    <tbody>
+    {% for s in seniors %}
+      <tr><td>{{ s.first_name }}</td><td>{{ s.borough }}</td><td>{{ s.languages|join(", ") }}</td><td>{{ mask(s.phone) }} · {{ s.phone_type }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

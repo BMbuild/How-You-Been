@@ -1,0 +1,9 @@
+{% macro boxes(name, options, form, labels=None) -%}
+<div class="chips">
+  {% for o in options %}
+    {% set selected = form.getlist(name) if form.getlist is defined else [] %}
+    <label class="chip"><input type="checkbox" name="{{ name }}" value="{{ o }}" {% if o in selected %}checked{% endif %}>
+      <span>{{ labels[o] if labels else o }}</span></label>
+  {% endfor %}
+</div>
+{%- endmacro %}

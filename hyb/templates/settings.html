@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card form narrow">
+  <h1>Partner settings</h1>
+  <label>Organization name <input name="name" value="{{ partner.name }}" required></label>
+  <label>Coordinator name <input name="coordinator_name" value="{{ partner.coordinator_name }}" required></label>
+  <label>Coordinator mobile, for crisis alert texts <input name="coordinator_phone" type="tel" value="{{ partner.coordinator_phone or '' }}"></label>
+  <label>Every.org nonprofit slug
+    <input name="everyorg_slug" value="{{ partner.everyorg_slug or '' }}" placeholder="the part after every.org/">
+    <small>The Donate button opens every.org/&lt;slug&gt;#/donate, so gifts go straight to your organization.</small></label>
+  <button class="btn">Save</button>
+</form>
+{% endblock %}

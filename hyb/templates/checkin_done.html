@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if crisis_flag %}
+<section class="card crisis">
+  <h1>Help is available right now</h1>
+  <p class="lead">Call or text <a href="tel:{{ crisis.call }}"><strong>988</strong></a>, the {{ crisis.name }}. {{ crisis.note }}</p>
+  <a class="btn big" href="tel:988">Call 988</a>
+  <p>Your coordinator has been alerted and will follow up.
+    {% if role == "volunteer" %}You did the right thing by telling us. You don't need to handle this yourself.{% endif %}</p>
+</section>
+{% else %}
+<section class="card center">
+  <h1>Thank you!</h1>
+  {% if rating == "concern" %}
+    <p class="lead">Your coordinator will follow up with you soon.</p>
+    <p class="small">If anyone is in crisis, call or text <a href="tel:988">988</a>.</p>
+  {% else %}
+    <p class="lead">Thanks for checking in. See you next time.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

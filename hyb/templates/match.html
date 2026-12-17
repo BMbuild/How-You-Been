@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ s.first_name }} & {{ v.first_name }} · How You Been{% endblock %}
+{% block content %}
+{% if role == "volunteer" %}
+  <h1>Your calls with {{ s.first_name }}</h1>
+{% else %}
+  <h1>{{ s.first_name }} &amp; {{ v.first_name }}</h1>
+{% endif %}
+
+{% if m.status != "active" %}
+  <div class="flash error">This match has ended{% if m.end_reason %}: {{ m.end_reason }}{% endif %}. No new calls can be placed.</div>
+{% endif %}
+
+<div class="grid2">
+  <section class="card">
+    <h2>Why this match</h2>
+    <ul class="reasons">{% for r in m.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    <p class="small muted">Phone numbers: {{ s.first_name }} {{ mask(s.phone) }}, {{ v.first_name }} {{ mask(v.phone) }}.
+      Calls use a masked line, so neither person sees the other's number.</p>
+    {% if m.status == "active" %}
+      <form method="post" action="{{ call_url }}">
+        <button class="btn big">📞 {% if role == "volunteer" %}Call {{ s.first_name }} now{% else %}Start a call (rings {{ v.first_name }} first){% endif %}</button>
+      </form>
+      {% if role == "volunteer" %}<p class="small muted">We'll ring your phone first, then connect you to {{ s.first_name }}. Calls are not recorded.</p>{% endif %}
+    {% endif %}
+  </section>
+
+  {% if starters %}
+  <section class="card">
+    <h2>Conversation starters</h2>
+    <ul class="starters">{% for q in starters %}<li>{{ q }}</li>{% endfor %}</ul>
+    <p class="small muted">{{ "Written by Claude from your shared interests." if starters_source == "claude" else "Based on your shared interests." }}</p>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Meet in person</h2>
+    {% if meetup %}
+      <p>You've had {{ completed }} calls together. If you'd both like to, here are older adult centers near {{ s.first_name }}:</p>
+      <ul class="centers">
+        {% for c in meetup %}<li><strong>{{ c.name }}</strong>{% if c.activity %}<br><span class="small">{{ c.activity }}</span>{% endif %}
+          {% if c.address %}<br><span class="small muted">{{ c.address }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+      <p class="small muted">Source: {{ "NYC Open Data" if meetup_source == "nyc_open_data" else "sample data (connect NYC Open Data to show real centers)" }}.
+        In-person visits are arranged through the coordinator.</p>
+    {% elif m.status == "active" %}
+      <p class="muted">After {{ calls_needed }} more call{{ "" if calls_needed == 1 else "s" }}, we'll suggest a nearby older adult center where you could meet.</p>
+    {% endif %}
+  </section>
+
+  {% if role == "volunteer" %}
+  <section class="card guide">
+    <h2>If something worries you</h2>
+    <p>You're a friend, not a counselor. If {{ s.first_name }} mentions wanting to hurt themselves, a crisis, abuse or an emergency:</p>
+    <ol>
+      <li>Stay kind and calm. Tell them they can call or text <strong>988</strong> any time.</li>
+      <li>If there's immediate danger, call <strong>911</strong>.</li>
+      <li>Tell the coordinator in your check-in right after the call. They'll take it from there.</li>
+    </ol>
+  </section>
+  {% endif %}
+</div>
+
+{% if role == "coordinator" %}
+<section>
+  <h2>Calls and check-ins</h2>
+  <table>
+    <thead><tr><th>#</th><th>When</th><th>Status</th><th>Check-ins</th><th></th></tr></thead>
+    <tbody>
+    {% for c in calls %}
+      <tr><td>{{ c.id }}</td><td>{{ c.created_at }}</td><td>{{ c.status }}</td>
+        <td>{% for k in checkins if k.call_id == c.id %}
+              <span class="badge {{ 'red' if k.crisis else ('amber' if k.rating == 'concern' else 'green') }}">{{ k.role }}: {{ k.rating }}</span>
+              {% if k.comment %}<span class="small">“{{ k.comment }}”</span>{% endif %}
+            {% else %}<span class="muted">none yet</span>{% endfor %}</td>
+        <td><form method="post" action="{{ url_for('senior_checkin_call', cid=c.id) }}"><button class="link">Phone {{ s.first_name }} for a check-in</button></form></td></tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">No calls yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="small muted">Volunteer's private call page: <a href="{{ vol_link }}">{{ vol_link }}</a></p>
+  {% if m.status == "active" %}
+  <form method="post" action="{{ url_for('end_match', mid=m.id) }}" class="row" onsubmit="return confirm('End this match?');">
+    <input name="reason" placeholder="Reason (kept private)" aria-label="Reason">
+    <button class="btn danger small">End match</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

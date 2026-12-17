@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}How You Been{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="crisis-bar" role="note">
+    In crisis? Call or text <a href="tel:988"><strong>988</strong></a>, any time. In an emergency, call 911.
+  </div>
+  <header class="top">
+    <a class="brand" href="{{ url_for('index') }}"><span class="dot" aria-hidden="true"></span>How You Been</a>
+    <nav>
+      {% if is_coordinator %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('senior_new') }}">Enroll an older adult</a>
+        <a href="{{ url_for('settings') }}">Settings</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('volunteer_signup') }}">Volunteer</a>
+        <a href="{{ url_for('login') }}">Coordinators</a>
+      {% endif %}
+      {% if donate_url %}<a class="btn small" href="{{ url_for('donate') }}">Donate</a>{% endif %}
+    </nav>
+  </header>
+  {% if mock_mode %}<div class="mock-bar">Demo mode: calls and texts are simulated, nobody is actually phoned.</div>{% endif %}
+  <main>
+    {% with msgs = get_flashed_messages() %}
+      {% for m in msgs %}<div class="flash" role="status">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    How You Been offers friendly conversation and peer connection. It is not a health or mental health service.
+    Volunteers are not counselors: anyone in crisis is referred to 988 and to their coordinator.
+  </footer>
+</body>
+</html>

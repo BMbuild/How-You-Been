@@ -1,0 +1,11 @@
+[
+  {"name": "SAMPLE – Bronx Older Adult Center (demo data)", "borough": "Bronx", "address": "Sample address, Bronx, NY", "phone": "", "activity": "music, chess, lunch"},
+  {"name": "SAMPLE – Bronx Neighborhood Center (demo data)", "borough": "Bronx", "address": "Sample address, Bronx, NY", "phone": "", "activity": "gardening, exercise"},
+  {"name": "SAMPLE – Brooklyn Older Adult Center (demo data)", "borough": "Brooklyn", "address": "Sample address, Brooklyn, NY", "phone": "", "activity": "cooking, art, lunch"},
+  {"name": "SAMPLE – Brooklyn Community Center (demo data)", "borough": "Brooklyn", "address": "Sample address, Brooklyn, NY", "phone": "", "activity": "music, dance"},
+  {"name": "SAMPLE – Manhattan Older Adult Center (demo data)", "borough": "Manhattan", "address": "Sample address, New York, NY", "phone": "", "activity": "books, history talks, lunch"},
+  {"name": "SAMPLE – Manhattan Neighborhood Center (demo data)", "borough": "Manhattan", "address": "Sample address, New York, NY", "phone": "", "activity": "art, chess"},
+  {"name": "SAMPLE – Queens Older Adult Center (demo data)", "borough": "Queens", "address": "Sample address, Queens, NY", "phone": "", "activity": "cooking, gardening, lunch"},
+  {"name": "SAMPLE – Queens Community Center (demo data)", "borough": "Queens", "address": "Sample address, Queens, NY", "phone": "", "activity": "music, exercise"},
+  {"name": "SAMPLE – Staten Island Older Adult Center (demo data)", "borough": "Staten Island", "address": "Sample address, Staten Island, NY", "phone": "", "activity": "books, crafts, lunch"}
+]

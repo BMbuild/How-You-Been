@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_checkboxes.html" import boxes %}
+{% block title %}Volunteer · How You Been{% endblock %}
+{% block content %}
+<h1>Become a phone buddy</h1>
+<p class="lead">About one call a week with an older New Yorker. You'll be screened by our partner organization before your first match.</p>
+{% for e in errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+<form method="post" class="card form">
+  <label>First name <input name="first_name" value="{{ form.first_name or '' }}" required></label>
+  <label>Mobile phone <input name="phone" type="tel" value="{{ form.phone or '' }}" placeholder="+1 917 555 0100" required>
+    <small>Never shown to the person you call.</small></label>
+  <label>Email (optional) <input name="email" type="email" value="{{ form.email or '' }}"></label>
+  <label>Borough
+    <select name="borough" required>
+      <option value="">Choose…</option>
+      {% for b in boroughs %}<option {% if form.borough == b %}selected{% endif %}>{{ b }}</option>{% endfor %}
+    </select></label>
+  <fieldset><legend>Languages you speak comfortably</legend>{{ boxes("languages", languages, form) }}</fieldset>
+  <fieldset><legend>Interests</legend>{{ boxes("interests", interests, form) }}</fieldset>
+  <fieldset><legend>When you're free</legend>{{ boxes("availability", slots.keys()|list, form, slots) }}</fieldset>
+  <label class="check"><input type="checkbox" name="is_adult" value="1" {% if form.is_adult %}checked{% endif %}> I am 18 or older.</label>
+  <label class="check"><input type="checkbox" name="agree" value="1" {% if form.agree %}checked{% endif %}>
+    I understand I'm a friend, not a counselor. If someone mentions a crisis, I'll share 988 and tell the coordinator, and won't try to handle it myself.</label>
+  <button class="btn">Sign up</button>
+</form>
+{% endblock %}

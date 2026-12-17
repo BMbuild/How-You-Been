@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card center">
+  <h1>Thank you, {{ name }}!</h1>
+  <p class="lead">{{ partner.name if partner else "Our partner organization" }} will contact you to complete screening.
+    Once you're approved and matched, we'll text you a private link to start your calls.</p>
+  <a class="btn ghost" href="{{ url_for('index') }}">Back to home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_checkboxes.html" import boxes %}
+{% block title %}Enroll · How You Been{% endblock %}
+{% block content %}
+<h1>Enroll an older adult</h1>
+<p class="lead">Fill this in with them, by phone or in person. They don't need an app or the internet.</p>
+{% for e in errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+<form method="post" class="card form">
+  <label>First name <input name="first_name" value="{{ form.first_name or '' }}" required></label>
+  <label>Phone number <input name="phone" type="tel" value="{{ form.phone or '' }}" required>
+    <small>Only the masked call line uses it. Volunteers never see it.</small></label>
+  <label>Phone type
+    <select name="phone_type">
+      <option value="landline">Landline</option>
+      <option value="mobile" {% if form.phone_type == 'mobile' %}selected{% endif %}>Mobile</option>
+    </select></label>
+  <label>Borough
+    <select name="borough" required>
+      <option value="">Choose…</option>
+      {% for b in boroughs %}<option {% if form.borough == b %}selected{% endif %}>{{ b }}</option>{% endfor %}
+    </select></label>
+  <fieldset><legend>Languages</legend>{{ boxes("languages", languages, form) }}</fieldset>
+  <fieldset><legend>Interests</legend>{{ boxes("interests", interests, form) }}</fieldset>
+  <fieldset><legend>Good times to call</legend>{{ boxes("availability", slots.keys()|list, form, slots) }}</fieldset>
+  <label>Coordinator notes (never shown to volunteers)
+    <textarea name="notes" rows="3">{{ form.notes or '' }}</textarea></label>
+  <label class="check"><input type="checkbox" name="consent" value="1"> They agreed to receive friendly calls from a volunteer and know they can stop at any time.</label>
+  <button class="btn">Enroll</button>
+</form>
+{% endblock %}
